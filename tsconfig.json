@@ -1,14 +1,14 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "jsx": "react-jsxdev",
-    "lib": ["esnext", "dom", "webworker"],
-    "types": ["bun-types"],
-    "module": "esnext",
-    "moduleResolution": "node",
+    "lib": ["esnext", "dom"],
+    "types": ["bun"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "strict": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true
-  }
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "exclude": ["dist", "node_modules"]
 }

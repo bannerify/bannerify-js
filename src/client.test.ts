@@ -78,7 +78,7 @@ describe("renderVideo", () => {
     new Bannerify(vectors.apiKey, {
       baseUrl: vectors.baseUrl,
       fetch: (async (input: Request | URL | string, init?: RequestInit) => {
-        requests.push(input instanceof Request ? input : new Request(input, init))
+        requests.push((input instanceof Request ? input : new Request(input, init)).clone())
         return answer()
       }) as typeof fetch,
     })
@@ -107,7 +107,7 @@ describe("renderVideo", () => {
     expect(events.map((event) => event.type)).toEqual(["queued", "progress", "done"])
     expect(new URL(requests[0]!.url).pathname).toBe("/v1/templates/renderVideo")
     expect(new URL(requests[0]!.url).searchParams.get("stream")).toBe("true")
-    expect(await requests[0]!.json<unknown>()).toEqual({
+    expect(await requests[0]!.json()).toEqual({
       modifications: [{ name: "Title", text: "Hi" }],
       templateId: "tpl_x",
       apiKey: vectors.apiKey,

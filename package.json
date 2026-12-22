@@ -6,30 +6,29 @@
   "license": "ISC",
   "author": "Duc An <an@bannerify.co>",
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.aot.ts"
   ],
   "type": "module",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --dts --sourcemap=linked",
+    "typecheck": "bun check",
     "test": "bun test",
-    "play": "tsx playground/test.ts",
+    "play": "bun playground/test.ts",
     "openapi": "openapi-typescript https://api.bannerify.co/openapi -o ./src/openapi.d.ts",
     "openapi-local": "openapi-typescript http://127.0.0.1:5173/api/openapi -o ./src/openapi.d.ts",
-    "build:watch": "tsup --watch",
-    "build": "tsup",
-    "up": "bun run build && npm version patch --no-git-tag-version && npm publish"
+    "up": "bun run typecheck && bun test && bun run build && bun pm version patch --no-git-tag-version && bun run build && bun publish"
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
-    "@types/node": "18.15.3",
-    "bun-types": "^1.0.20",
-    "ky": "^1.1.3",
-    "openapi-typescript": "^6.7.3",
-    "p-map": "^7.0.2",
-    "tsup": "^8.0.1",
-    "tsx": "^4.7.0",
-    "typescript": "5.2.2"
+    "@types/bun": "^1.3.0",
+    "ky": "^1.14.3",
+    "openapi-typescript": "^6.7.3"
   }
 }
