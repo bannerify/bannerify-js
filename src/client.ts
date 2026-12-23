@@ -8,7 +8,7 @@ import type {
   ErrorResponse,
   Modification,
 } from "./generated/types"
-import { request } from "./request"
+import { readError, request } from "./request"
 import { getTelemetry } from "./telemetry"
 import { type Result, timeoutError } from "./types"
 
@@ -238,8 +238,7 @@ export class Bannerify extends GeneratedApi {
       return res.body ? { body: res.body } : null
     } catch (e) {
       if (e instanceof HTTPError && (e.response.status < 500 || !retryServerErrors)) {
-        const json = await e.response.json()
-        return { event: { type: "error", error: json.error } }
+        return { event: { type: "error", error: await readError(e.response) } }
       }
       if (e instanceof HTTPError || e instanceof TimeoutError || e instanceof TypeError) return null
       throw e
