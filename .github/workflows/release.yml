@@ -1,0 +1,42 @@
+name: Release
+
+# Every push to main is tested. A version of package.json that npm does not have yet is published.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # the tag and the GitHub release
+      id-token: write # npm trusted publishing, without a token
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: canary
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - name: Publish a new version
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version package.json)
+          if npm view "bannerify-js@$version" version > /dev/null 2>&1; then
+            echo "bannerify-js $version is already on npm"
+            exit 0
+          fi
+          npm publish
+          gh release create "v$version" --target "$GITHUB_SHA" --generate-notes

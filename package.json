@@ -5,6 +5,10 @@
   "keywords": [],
   "license": "ISC",
   "author": "Duc An <an@bannerify.co>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bannerify/bannerify-js.git"
+  },
   "files": [
     "dist",
     "!dist/**/*.aot.ts"
@@ -20,8 +24,7 @@
     "build": "rm -rf dist && bun build src/index.ts --outdir dist --dts --sourcemap=linked",
     "typecheck": "bun check",
     "test": "bun test",
-    "play": "bun playground/test.ts",
-    "up": "bun run typecheck && bun test && bun run build && bun pm version patch --no-git-tag-version && bun run build && bun publish"
+    "play": "bun playground/test.ts"
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
