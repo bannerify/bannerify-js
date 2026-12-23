@@ -12,10 +12,26 @@ export type Modification = {
    */
   name: string;
   /**
-   * The text color of a text or link layer, for example #ff5733. Other layers
-   * ignore it.
+   * The color of a text, link, icon or star layer, for example #ff5733. Other
+   * layers ignore it.
    */
   color?: string;
+  /**
+   * The fill color of a frame, rectangle or oval layer, or of the box behind a
+   * text or link layer, for example #ff5733. It replaces a gradient or an image
+   * fill.
+   */
+  background?: string;
+  /**
+   * The font size of a text or link layer, in pixels. A layer whose text
+   * shrinks to fit starts from this size.
+   */
+  size?: number;
+  /**
+   * The icon of an icon layer: an Iconoir name such as CheckCircle, or a set
+   * and a name such as lucide:heart.
+   */
+  icon?: string;
   /**
    * The URL of the image for an image layer. It must be a public PNG, JPEG,
    * WebP, or SVG file.
@@ -44,7 +60,7 @@ export type Modification = {
    */
   visible?: boolean;
   /**
-   * The rating of a star layer. A value of 0 is ignored.
+   * The rating of a star layer. 0 shows no star.
    */
   star?: number;
   /**
@@ -286,6 +302,38 @@ export type ErrorResponse = ErrBadRequest | ErrFetchImageError | ErrTooManyReque
 
 export const imageFormats = ['png', 'jpeg', 'webp'] as const;
 
+export type CreateImageOptions = {
+  /**
+   * The image format. The value is case-sensitive, so jpg and JPEG are not
+   * valid.
+   */
+  format?: 'png' | 'jpeg' | 'webp';
+  /**
+   * Encoder quality for the lossy formats (jpeg, webp), 1-100. Defaults to 90.
+   * Ignored for png.
+   */
+  quality?: number;
+  /**
+   * The values to change in the template, as an array of modifications. Each
+   * modification names a layer and sets one or more fields, and a layer without
+   * a modification keeps the values from the template. An object keyed by layer
+   * name and a JSON string of either shape also work. See
+   * https://bannerify.co/docs/essentials/modifications.
+   */
+  modifications?: Modification[];
+};
+
+export type CreatePdfOptions = {
+  /**
+   * The values to change in the template, as an array of modifications. Each
+   * modification names a layer and sets one or more fields, and a layer without
+   * a modification keeps the values from the template. An object keyed by layer
+   * name and a JSON string of either shape also work. See
+   * https://bannerify.co/docs/essentials/modifications.
+   */
+  modifications?: Modification[];
+};
+
 export type S3Config = {
   /**
    * S3 endpoint URL (without protocol)
@@ -326,45 +374,6 @@ export type S3Config = {
   customUrl?: string;
 };
 
-export type CreateImageOptions = {
-  /**
-   * The image format. The value is case-sensitive, so jpg and JPEG are not
-   * valid.
-   */
-  format?: 'png' | 'jpeg' | 'webp';
-  /**
-   * Encoder quality for the lossy formats (jpeg, webp), 1-100. Defaults to 90.
-   * Ignored for png.
-   */
-  quality?: number;
-  /**
-   * Save the file to your own S3-compatible bucket. Without it, Bannerify saves
-   * the file in its own storage and serves it from its CDN. Only the stored
-   * endpoints use this field, and the Scale and Enterprise plans include it.
-   * Other plans get the error code FORBIDDEN.
-   */
-  s3Config?: S3Config;
-  /**
-   * The values to change in the template, as an array of modifications. Each
-   * modification names a layer and sets one or more fields, and a layer without
-   * a modification keeps the values from the template. An object keyed by layer
-   * name and a JSON string of either shape also work. See
-   * https://bannerify.co/docs/essentials/modifications.
-   */
-  modifications?: Modification[];
-};
-
-export type CreatePdfOptions = {
-  /**
-   * The values to change in the template, as an array of modifications. Each
-   * modification names a layer and sets one or more fields, and a layer without
-   * a modification keeps the values from the template. An object keyed by layer
-   * name and a JSON string of either shape also work. See
-   * https://bannerify.co/docs/essentials/modifications.
-   */
-  modifications?: Modification[];
-};
-
 export type CreateStoredImageOptions = {
   /**
    * The image format. The value is case-sensitive, so jpg and JPEG are not
@@ -377,13 +386,6 @@ export type CreateStoredImageOptions = {
    */
   quality?: number;
   /**
-   * Save the file to your own S3-compatible bucket. Without it, Bannerify saves
-   * the file in its own storage and serves it from its CDN. Only the stored
-   * endpoints use this field, and the Scale and Enterprise plans include it.
-   * Other plans get the error code FORBIDDEN.
-   */
-  s3Config?: S3Config;
-  /**
    * The values to change in the template, as an array of modifications. Each
    * modification names a layer and sets one or more fields, and a layer without
    * a modification keeps the values from the template. An object keyed by layer
@@ -391,6 +393,12 @@ export type CreateStoredImageOptions = {
    * https://bannerify.co/docs/essentials/modifications.
    */
   modifications?: Modification[];
+  /**
+   * Save the file to your own S3-compatible bucket. Without it, Bannerify saves
+   * the file in its own storage and serves it from its CDN. The Scale and
+   * Enterprise plans include it. Other plans get the error code FORBIDDEN.
+   */
+  s3Config?: S3Config;
 };
 
 export type CreateStoredImageResponse = {

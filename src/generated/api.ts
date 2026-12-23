@@ -37,7 +37,6 @@ export class GeneratedApi {
         json: {
           format: options?.format ?? "png",
           quality: options?.quality,
-          s3Config: options?.s3Config,
           apiKey: this.key,
           templateId,
           modifications: options?.modifications ?? [],
@@ -80,10 +79,10 @@ export class GeneratedApi {
         json: {
           format: options?.format ?? "png",
           quality: options?.quality,
-          s3Config: options?.s3Config,
           apiKey: this.key,
           templateId,
           modifications: options?.modifications ?? [],
+          s3Config: options?.s3Config,
         },
       });
       return (await response.json<CreateStoredImageResponse>())['url'];
