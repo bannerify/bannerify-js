@@ -32,7 +32,11 @@ interface Options {
 /** Only a signed URL has a use for `nocache`: the other requests do not send it. */
 type Unused = { nocache?: boolean }
 
-type SignedUrlOptions = Pick<CreateImageOptions, "format" | "modifications" | "quality"> & Unused
+type SignedUrlOptions = Pick<CreateImageOptions, "format" | "modifications" | "quality"> &
+  Unused & {
+    /** For a video template: the frame of the video to draw, from 0. */
+    frame?: number
+  }
 
 type VideoSignedUrlOptions = {
   modifications?: Modification[]
@@ -330,6 +334,9 @@ export class Bannerify extends GeneratedApi {
     }
     if (options?.modifications) {
       searchParams.set("modifications", JSON.stringify(options?.modifications))
+    }
+    if (options?.frame !== undefined) {
+      searchParams.set("frame", String(options.frame))
     }
     if (options?.nocache) {
       searchParams.set("nocache", "true")

@@ -16,18 +16,25 @@ const { result, error } = await bannerify.createImage("tpl_xxx", {
 
 Each method answers `{ result }`, or `{ error }` with the `code` and `message` of the API.
 
+<!-- methods:start -->
+| Method | Description | Result |
+| --- | --- | --- |
+| `createImage(templateId, options?)` | Render a template as an image and return the image file in the response body. | `ArrayBuffer` |
+| `createPdf(templateId, options?)` | Render a template as a PDF and return the PDF file in the response body. | `ArrayBuffer` |
+| `createStoredImage(templateId, options?)` | Render a template as an image, save the file, and return its URL. | `string` |
+| `createStoredPdf(templateId, options?)` | Render a template as a PDF, save the file, and return its URL. | `string` |
+| `getInfo()` | Return the id, name, and creation date of the workspace that owns the API key. | `GetInfoResponse` |
+| `getTemplate(id)` | Return one template with its layers. | `GetTemplateResponse` |
+| `getVideo(id)` | Beta. Read a video of `POST /v1/templates/renderVideo` by its id: its status, and its URL once it is done. | `Video` |
+| `listTemplates(options?)` | List the templates of the workspace that owns the API key. | `ListTemplatesResponse` |
+<!-- methods:end -->
+
+These methods are written by hand:
+
 | Method                                    | Result                                            |
 | ----------------------------------------- | ------------------------------------------------- |
-| `createImage(templateId, options)`        | the image, as an `ArrayBuffer`                    |
-| `createPdf(templateId, options)`          | the PDF, as an `ArrayBuffer`                      |
-| `createStoredImage(templateId, options)`  | the URL of the stored image                       |
-| `createStoredPdf(templateId, options)`    | the URL of the stored PDF                         |
-| `listTemplates(options)`                  | the templates of the workspace                    |
-| `getTemplate(id)`                         | one template with its layers                      |
-| `getInfo()`                               | the workspace of the API key                      |
 | `createVideo(templateId, options)`        | the id of a video, without waiting for the render |
 | `renderAndWaitVideo(templateId, options)` | the URL of the MP4                                |
-| `getVideo(id)`                            | the status of a video, and its URL once done      |
 
 `renderVideo(templateId, options)` and `watchVideo(id)` stream the events of a render.
 `generateImageSignedUrl(templateId, options)` and `generateVideoSignedUrl(templateId, options)`
@@ -37,5 +44,5 @@ Documentation: https://bannerify.co/docs/sdk/js/overview
 
 ## Development
 
-`src/generated` is made from the OpenAPI spec of the API. In the Bannerify repository, run
+`src/generated` and the method table above are made from the OpenAPI spec of the API. In the Bannerify repository, run
 `bun run sdks:generate`; do not edit these files.
