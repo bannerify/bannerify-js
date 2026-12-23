@@ -169,12 +169,12 @@ export type ErrFetchImageError = {
   };
 };
 
-export type ErrTooManyRequests = {
+export type ErrUsageExceeded = {
   error: {
     /**
      * A machine readable error code.
      */
-    code: 'TOO_MANY_REQUESTS';
+    code: 'USAGE_EXCEEDED';
     /**
      * A link to our documentation with more details about this error code
      */
@@ -211,33 +211,12 @@ export type ErrNotFound = {
   };
 };
 
-export type ErrInternalServerError = {
+export type ErrTooManyRequests = {
   error: {
     /**
      * A machine readable error code.
      */
-    code: 'INTERNAL_SERVER_ERROR';
-    /**
-     * A link to our documentation with more details about this error code
-     */
-    docs: string;
-    /**
-     * A human readable explanation of what went wrong
-     */
-    message: string;
-    /**
-     * Please always include the requestId in your error report
-     */
-    requestId: string;
-  };
-};
-
-export type ErrUsageExceeded = {
-  error: {
-    /**
-     * A machine readable error code.
-     */
-    code: 'USAGE_EXCEEDED';
+    code: 'TOO_MANY_REQUESTS';
     /**
      * A link to our documentation with more details about this error code
      */
@@ -259,6 +238,27 @@ export type ErrRateLimited = {
      * A machine readable error code.
      */
     code: 'RATE_LIMITED';
+    /**
+     * A link to our documentation with more details about this error code
+     */
+    docs: string;
+    /**
+     * A human readable explanation of what went wrong
+     */
+    message: string;
+    /**
+     * Please always include the requestId in your error report
+     */
+    requestId: string;
+  };
+};
+
+export type ErrInternalServerError = {
+  error: {
+    /**
+     * A machine readable error code.
+     */
+    code: 'INTERNAL_SERVER_ERROR';
     /**
      * A link to our documentation with more details about this error code
      */
@@ -298,7 +298,7 @@ export type ErrForbidden = {
 /**
  * The body of a refused request.
  */
-export type ErrorResponse = ErrBadRequest | ErrFetchImageError | ErrTooManyRequests | ErrNotFound | ErrInternalServerError | ErrUsageExceeded | ErrRateLimited | ErrForbidden;
+export type ErrorResponse = ErrBadRequest | ErrFetchImageError | ErrUsageExceeded | ErrNotFound | ErrTooManyRequests | ErrRateLimited | ErrInternalServerError | ErrForbidden;
 
 export const imageFormats = ['png', 'jpeg', 'webp'] as const;
 
