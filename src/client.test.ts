@@ -21,8 +21,11 @@ describe("generateImageSignedUrl", () => {
   for (const golden of vectors.golden) {
     test(`builds the golden URL: ${golden.name}`, async () => {
       const url = await client.generateImageSignedUrl(golden.templateId, {
-        format: golden.format as "png" | "webp",
+        format: golden.format as "png" | "jpeg" | "webp",
         modifications: golden.modifications ?? undefined,
+        quality: golden.quality ?? undefined,
+        frame: golden.frame ?? undefined,
+        nocache: golden.nocache,
       })
       expect(url).toBe(golden.url)
     })

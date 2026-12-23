@@ -1,4 +1,5 @@
 {
+  "note": "Made by `bun run sdks:generate` in the Bannerify repository. Do not edit.",
   "apiKey": "test-key",
   "baseUrl": "https://api.example.test/v1",
   "encoded": [
@@ -43,15 +44,15 @@
       "encoded": "a%2Fb%3Fc%23d"
     },
     {
-      "input": "caf\u00e9",
+      "input": "café",
       "encoded": "caf%C3%A9"
     },
     {
-      "input": "\u65e5\u672c\u8a9e",
+      "input": "日本語",
       "encoded": "%E6%97%A5%E6%9C%AC%E8%AA%9E"
     },
     {
-      "input": "emoji \ud83d\ude00",
+      "input": "emoji 😀",
       "encoded": "emoji+%F0%9F%98%80"
     },
     {
@@ -75,7 +76,7 @@
       "encoded": "%252A+%257E"
     },
     {
-      "input": "\u00a0",
+      "input": " ",
       "encoded": "%C2%A0"
     }
   ],
@@ -90,6 +91,9 @@
           "text": "Sale! 50% off * today ~ now (limited)"
         }
       ],
+      "quality": null,
+      "frame": null,
+      "nocache": false,
       "url": "https://api.example.test/v1/templates/signedurl?apiKeyHashed=62af8704764faf8ea82fc61ce9c4c3908b6cb97d463a634e9e587d7c885db0ef&format=webp&modifications=%5B%7B%22name%22%3A%22title%22%2C%22text%22%3A%22Sale%21+50%25+off+*+today+%7E+now+%28limited%29%22%7D%5D&templateId=tpl_golden&sign=33bd6be62921a99369fa8736b32f0a61c0743b03ce7b45d87c86c80cdedf1ba2"
     },
     {
@@ -97,7 +101,35 @@
       "templateId": "tpl_golden",
       "format": "png",
       "modifications": null,
+      "quality": null,
+      "frame": null,
+      "nocache": false,
       "url": "https://api.example.test/v1/templates/signedurl?apiKeyHashed=62af8704764faf8ea82fc61ce9c4c3908b6cb97d463a634e9e587d7c885db0ef&format=png&templateId=tpl_golden&sign=b29d89cda8f6246e3a2433067c17976e9fd262a9422978530ac04578680469e7"
+    },
+    {
+      "name": "every option",
+      "templateId": "tpl_golden",
+      "format": "jpeg",
+      "modifications": [
+        {
+          "name": "title",
+          "text": "Hello"
+        }
+      ],
+      "quality": 80,
+      "frame": 12,
+      "nocache": true,
+      "url": "https://api.example.test/v1/templates/signedurl?apiKeyHashed=62af8704764faf8ea82fc61ce9c4c3908b6cb97d463a634e9e587d7c885db0ef&format=jpeg&frame=12&modifications=%5B%7B%22name%22%3A%22title%22%2C%22text%22%3A%22Hello%22%7D%5D&nocache=true&quality=80&templateId=tpl_golden&sign=7b0fc61b273414bbb59e3c5eaaa324572009afbed1a6e9653767a3da1c4c56c8"
+    },
+    {
+      "name": "the first frame of a video",
+      "templateId": "tpl_golden",
+      "format": "png",
+      "modifications": null,
+      "quality": null,
+      "frame": 0,
+      "nocache": false,
+      "url": "https://api.example.test/v1/templates/signedurl?apiKeyHashed=62af8704764faf8ea82fc61ce9c4c3908b6cb97d463a634e9e587d7c885db0ef&format=png&frame=0&templateId=tpl_golden&sign=50129f31178ec2ddcdbe8b4ba312211c3bf3b0aec10cfd95a87da7e0cb17f4c5"
     }
   ],
   "videoGolden": [
