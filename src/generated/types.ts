@@ -508,4 +508,40 @@ export type ListTemplatesOptions = {
   embedUserId?: string;
 };
 
-export type ListTemplatesResponse = unknown[];
+export type ListTemplatesResponse = {
+  /**
+   * The name of the template
+   */
+  name: string;
+  /**
+   * The id of the template
+   */
+  id: string;
+  /**
+   * The layers of the template
+   */
+  layers?: {
+    /**
+     * The id of the layer
+     */
+    id: string;
+    /**
+     * The name of the layer
+     */
+    name: string;
+    /**
+     * The type of the layer
+     */
+    type: string;
+    /**
+     * The modification field that fits the layer: text for a text layer, src
+     * for an image layer, and null for any other type.
+     */
+    suggestInput: string | null;
+    /**
+     * Whether the layer is meant to change from one render to the next. See the
+     * layers of GET /v1/templates/{id}.
+     */
+    isField: boolean;
+  }[];
+}[];
