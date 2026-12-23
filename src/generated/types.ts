@@ -508,7 +508,7 @@ export type ListTemplatesOptions = {
    * Set to true to include the layers of each template. A layer name is the
    * value you send as name in a modification.
    */
-  includeLayers?: boolean | string;
+  includeLayers?: boolean;
   /**
    * The user id that your server signs in the embed token. Lists the templates
    * of that embed user instead of the workspace templates.
