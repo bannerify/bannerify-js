@@ -1,6 +1,8 @@
-const SUPPORTED_FORMATS = ["png", "jpeg", "webp"] as const
+import { imageFormats } from "./generated/types"
 
-export type ImageFormat = (typeof SUPPORTED_FORMATS)[number]
+export type ImageFormat = (typeof imageFormats)[number]
+
+const supported = new Intl.ListFormat("en", { type: "disjunction" }).format(imageFormats)
 
 export type FormatValidationError = {
   message: string
@@ -11,7 +13,7 @@ export type FormatValidationResult =
   | { ok: false; error: FormatValidationError }
 
 const isSupportedFormat = (value: string): value is ImageFormat =>
-  (SUPPORTED_FORMATS as readonly string[]).includes(value)
+  (imageFormats as readonly string[]).includes(value)
 
 export const validateImageFormat = (value?: string): FormatValidationResult => {
   if (!value) {
@@ -25,7 +27,7 @@ export const validateImageFormat = (value?: string): FormatValidationResult => {
   return {
     ok: false,
     error: {
-      message: `Unsupported format "${value}". Valid formats are png, jpeg, or webp.`,
+      message: `Unsupported format "${value}". Valid formats are ${supported}.`,
     },
   }
 }

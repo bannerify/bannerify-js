@@ -1,15 +1,23 @@
 import ky, { HTTPError, TimeoutError } from "ky"
+import { validateImageFormat } from "./format"
+import { GeneratedApi } from "./generated/api"
+import type {
+  CreateImageOptions,
+  CreatePdfOptions,
+  CreateStoredImageOptions,
+  ErrorResponse,
+  Modification,
+} from "./generated/types"
+import { request } from "./request"
 import { getTelemetry } from "./telemetry"
-import type { Modification, S3Config } from "./interface"
-import { validateImageFormat, type ImageFormat } from "./format"
-import { type ErrorResponse, type Result, timeoutError } from "./types"
+import { type Result, timeoutError } from "./types"
 
-const invalidFormatResult = <T>(value?: string): Result<T> => ({
+const invalidFormatResult = <T>(message: string): Result<T> => ({
   error: {
     // @ts-ignore – local validation error
     code: "INVALID_FORMAT",
     docs: "https://bannerify.co/docs",
-    message: `Unsupported format "${value ?? "undefined"}". Valid formats are png, jpeg, or webp.`,
+    message,
     requestId: "local",
   },
 })
@@ -21,25 +29,16 @@ interface Options {
   timeout?: number
 }
 
-type CreateOptions = {
-  modifications?: Modification[]
-  // template?: Modification
-  nocache?: boolean
-  // @default: png
-  format?: ImageFormat
-  // Encoder quality for the lossy formats (jpeg, webp). 1-100, defaults to 90.
-  quality?: number
-}
+/** Only a signed URL has a use for `nocache`: the other requests do not send it. */
+type Unused = { nocache?: boolean }
+
+type SignedUrlOptions = Pick<CreateImageOptions, "format" | "modifications" | "quality"> & Unused
 
 type VideoSignedUrlOptions = {
   modifications?: Modification[]
   nocache?: boolean
   /** `m3u8` (the default): the video link, an HLS playlist. `mp4`: the MP4 file. */
   format?: "m3u8" | "mp4"
-}
-
-type CreateStoredImageOptions = CreateOptions & {
-  s3Config?: S3Config
 }
 
 type RenderVideoOptions = {
@@ -80,16 +79,6 @@ async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<Ren
   }
 }
 
-/** A video of `renderVideo`, read again with `getVideo`. */
-export type Video = {
-  id: string
-  status: "queued" | "rendering" | "done" | "failed"
-  /** The URL of the MP4, once the video is `done`. */
-  url?: string
-  /** Why the video `failed`. */
-  error?: string
-}
-
 /** What opening a stream of video events gives: its body, a last event, or nothing to try again. */
 type OpenedEvents = { body: ReadableStream<Uint8Array> } | { event: RenderVideoEvent } | null
 
@@ -112,114 +101,59 @@ export function createClient(apiKey: string, opts?: Options) {
   return new Bannerify(apiKey, opts)
 }
 
-export class Bannerify {
-  private readonly client: typeof ky
+const createHttp = (apiKey: string, baseUrl: string, opts?: Options) => {
+  const telemetry = getTelemetry()
+  return ky.create({
+    fetch: opts?.fetch || globalThis.fetch.bind(globalThis),
+    prefixUrl: baseUrl,
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "X-SDK-Version": `${telemetry?.sdkVersions}`,
+      "X-Platform": telemetry?.platform,
+      "X-Runtime": telemetry?.runtime,
+    },
+    timeout: opts?.timeout ?? 60e3,
+  })
+}
 
-  private readonly baseUrl: string
+/** The methods that only send a request are in `generated/api.ts`, made from the OpenAPI spec. */
+export class Bannerify extends GeneratedApi {
+  readonly #apiKey: string
 
-  constructor(
-    private readonly apiKey: string,
-    private readonly opts?: Options,
-  ) {
-    const telemetry = getTelemetry()
-    this.baseUrl = opts?.baseUrl || "https://api.bannerify.co/v1"
-    this.client = ky.create({
-      fetch: opts?.fetch || globalThis.fetch.bind(globalThis),
-      prefixUrl: this.baseUrl,
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "X-SDK-Version": `${telemetry?.sdkVersions}`,
-        "X-Platform": telemetry?.platform,
-        "X-Runtime": telemetry?.runtime,
-      },
-      timeout: opts?.timeout ?? 60e3,
-    })
+  readonly #baseUrl: string
+
+  readonly #client: ReturnType<typeof createHttp>
+
+  constructor(apiKey: string, opts?: Options) {
+    const baseUrl = opts?.baseUrl || "https://api.bannerify.co/v1"
+    const client = createHttp(apiKey, baseUrl, opts)
+    super(client, apiKey)
+    this.#apiKey = apiKey
+    this.#baseUrl = baseUrl
+    this.#client = client
   }
 
-  async createImage(templateId: string, options?: CreateOptions): Promise<Result<ArrayBuffer>> {
-    try {
-      const normalizedFormat = validateImageFormat(options?.format)
-      if (!normalizedFormat.ok) {
-        return invalidFormatResult(options?.format)
-      }
-      const res = await this.client.post("templates/createImage", {
-        json: {
-          modifications: options?.modifications ?? [],
-          // template: JSON.stringify(options?.template ?? {}),
-          templateId,
-          apiKey: this.apiKey,
-          format: normalizedFormat.format,
-        },
-      })
-      return { result: await res.arrayBuffer() }
-    } catch (e: any) {
-      if (e instanceof HTTPError) {
-        const json = await e.response.json()
-        return { error: json.error }
-      }
-      if (e instanceof TimeoutError) {
-        return { error: timeoutError.error }
-      }
-      throw e
-    }
+  override async createImage(templateId: string, options?: CreateImageOptions & Unused) {
+    const format = validateImageFormat(options?.format)
+    if (!format.ok) return invalidFormatResult<ArrayBuffer>(format.error.message)
+    return super.createImage(templateId, { ...options, format: format.format })
   }
 
-  async createPdf(templateId: string, options?: CreateOptions): Promise<Result<ArrayBuffer>> {
-    try {
-      const res = await this.client.post("templates/createPdf", {
-        json: {
-          modifications: options?.modifications ?? [],
-          // template: JSON.stringify(options?.template ?? {}),
-          templateId,
-          apiKey: this.apiKey,
-        },
-      })
-      return { result: await res.arrayBuffer() }
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-    } catch (e: any) {
-      if (e instanceof HTTPError) {
-        const json = await e.response.json()
-        return { error: json.error }
-      }
-      if (e instanceof TimeoutError) {
-        return { error: timeoutError.error }
-      }
-      throw e
-    }
-  }
-
-  async createStoredImage(
+  /** The PDF endpoint has no use for the image options, which it accepts and does not send. */
+  override createPdf(
     templateId: string,
-    options?: CreateStoredImageOptions,
-  ): Promise<Result<string>> {
-    try {
-      const normalizedFormat = validateImageFormat(options?.format)
-      if (!normalizedFormat.ok) {
-        return invalidFormatResult(options?.format)
-      }
-      const res = await this.client.post("templates/createStoredImage", {
-        json: {
-          modifications: options?.modifications ?? [],
-          // template: JSON.stringify(options?.template ?? {}),
-          templateId,
-          apiKey: this.apiKey,
-          format: normalizedFormat.format,
-          s3Config: options?.s3Config,
-        },
-      })
-      const json = (await res.json()) as { url: string }
-      return { result: json.url }
-      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-    } catch (e: any) {
-      if (e instanceof HTTPError) {
-        const json = await e.response.json()
-        return { error: json.error }
-      }
-      if (e instanceof TimeoutError) {
-        return { error: timeoutError.error }
-      }
-      throw e
-    }
+    options?: CreatePdfOptions & Pick<CreateImageOptions, "format" | "quality"> & Unused,
+  ) {
+    return super.createPdf(templateId, options)
+  }
+
+  override async createStoredImage(
+    templateId: string,
+    options?: CreateStoredImageOptions & Unused,
+  ) {
+    const format = validateImageFormat(options?.format)
+    if (!format.ok) return invalidFormatResult<string>(format.error.message)
+    return super.createStoredImage(templateId, { ...options, format: format.format })
   }
 
   /**
@@ -238,12 +172,12 @@ export class Bannerify {
   ): Promise<AsyncGenerator<RenderVideoEvent>> {
     return this.#followVideo(() =>
       this.#openEvents(() =>
-        this.client.post("templates/renderVideo", {
+        this.#client.post("templates/renderVideo", {
           searchParams: { stream: "true" },
           json: {
             modifications: options?.modifications ?? [],
             templateId,
-            apiKey: this.apiKey,
+            apiKey: this.#apiKey,
           },
           headers: { Accept: "text/event-stream" },
           retry: 0,
@@ -261,25 +195,15 @@ export class Bannerify {
     templateId: string,
     options?: RenderVideoOptions,
   ): Promise<Result<{ id: string; status: "queued" }>> {
-    try {
-      const result = await this.client
+    return request(() =>
+      this.#client
         .post("templates/renderVideo", {
           searchParams: { wait: "false" },
-          json: { modifications: options?.modifications ?? [], templateId, apiKey: this.apiKey },
+          json: { modifications: options?.modifications ?? [], templateId, apiKey: this.#apiKey },
           retry: 0,
         })
-        .json<{ id: string; status: "queued" }>()
-      return { result }
-    } catch (e) {
-      if (e instanceof HTTPError) {
-        const json = await e.response.json()
-        return { error: json.error }
-      }
-      if (e instanceof TimeoutError) {
-        return { error: timeoutError.error }
-      }
-      throw e
-    }
+        .json<{ id: string; status: "queued" }>(),
+    )
   }
 
   /** Streams the events of the video `id` again, from its latest one, as `renderVideo` does. */
@@ -287,29 +211,10 @@ export class Bannerify {
     return this.#followVideo(() => this.#openVideoEvents(id), id)
   }
 
-  /** Reads the status of the video `id`, and its URL once it is done. */
-  async getVideo(id: string): Promise<Result<Video>> {
-    try {
-      const result = await this.client
-        .get(`videos/${encodeURIComponent(id)}`, { searchParams: { apiKey: this.apiKey } })
-        .json<Video>()
-      return { result }
-    } catch (e) {
-      if (e instanceof HTTPError) {
-        const json = await e.response.json()
-        return { error: json.error }
-      }
-      if (e instanceof TimeoutError) {
-        return { error: timeoutError.error }
-      }
-      throw e
-    }
-  }
-
   #openVideoEvents(id: string) {
     return this.#openEvents(() =>
-      this.client.get(`videos/${encodeURIComponent(id)}`, {
-        searchParams: { apiKey: this.apiKey, stream: "true" },
+      this.#client.get(`videos/${encodeURIComponent(id)}`, {
+        searchParams: { apiKey: this.#apiKey, stream: "true" },
         headers: { Accept: "text/event-stream" },
       }),
       true,
@@ -400,7 +305,7 @@ export class Bannerify {
   #signText = async (text: string) => {
     const key = await crypto.subtle.importKey(
       "raw",
-      new TextEncoder().encode(this.apiKey),
+      new TextEncoder().encode(this.#apiKey),
       { name: "HMAC", hash: "SHA-256" },
       false,
       ["sign"],
@@ -411,7 +316,7 @@ export class Bannerify {
       .join("")
   }
 
-  async generateImageSignedUrl(templateId: string, options?: CreateOptions) {
+  async generateImageSignedUrl(templateId: string, options?: SignedUrlOptions) {
     const searchParams = new URLSearchParams()
     if (options?.format) {
       const normalizedFormat = validateImageFormat(options.format)
@@ -459,10 +364,10 @@ export class Bannerify {
   }
 
   async #signUrl(templateId: string, searchParams: URLSearchParams) {
-    searchParams.set("apiKeyHashed", await this.#hashText(this.apiKey))
+    searchParams.set("apiKeyHashed", await this.#hashText(this.#apiKey))
     searchParams.set("templateId", templateId)
     searchParams.sort()
     searchParams.set("sign", await this.#signText(searchParams.toString()))
-    return `${this.baseUrl}/templates/signedurl?${searchParams.toString()}`
+    return `${this.#baseUrl}/templates/signedurl?${searchParams.toString()}`
   }
 }

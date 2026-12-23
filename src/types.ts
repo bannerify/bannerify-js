@@ -1,9 +1,4 @@
-import type { paths } from "./openapi"
-
-type codes = "400" | "401" | "403" | "404" | "500"
-
-export type ErrorResponse =
-  paths["/v1/templates/createImage"]["post"]["responses"][codes]["content"]["application/json"]
+import type { ErrorResponse } from "./generated/types"
 
 export const timeoutError = {
   error: {

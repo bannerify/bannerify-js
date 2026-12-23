@@ -216,3 +216,94 @@ describe("renderVideo", () => {
     expect(failed).toEqual({ error } as never)
   })
 })
+
+describe("the methods generated from the OpenAPI spec", () => {
+  const clientAnswering = (answer: () => Response, requests: Request[]) =>
+    new Bannerify(vectors.apiKey, {
+      baseUrl: vectors.baseUrl,
+      fetch: (async (input: Request | URL | string, init?: RequestInit) => {
+        requests.push(new Request(input, init))
+        return answer()
+      }) as typeof fetch,
+    })
+
+  const s3Config = {
+    endPoint: "s3.example.com",
+    useSSL: false,
+    region: "auto",
+    bucket: "images",
+    accessKey: "access",
+    secretKey: "secret",
+  }
+
+  test("createImage sends every option of the spec", async () => {
+    const requests: Request[] = []
+    const bannerify = clientAnswering(() => new Response(new Uint8Array([1])), requests)
+
+    await bannerify.createImage("tpl_x", { format: "jpeg", quality: 40, nocache: true })
+
+    expect(await requests[0]!.json()).toEqual({
+      apiKey: vectors.apiKey,
+      templateId: "tpl_x",
+      format: "jpeg",
+      quality: 40,
+      modifications: [],
+    })
+  })
+
+  test("createImage refuses a format without a request", async () => {
+    const requests: Request[] = []
+    const bannerify = clientAnswering(() => new Response(), requests)
+
+    const { error } = await bannerify.createImage("tpl_x", { format: "gif" as never })
+
+    expect(error?.message).toBe('Unsupported format "gif". Valid formats are png, jpeg, or webp.')
+    expect(requests).toHaveLength(0)
+  })
+
+  for (const method of ["createStoredImage", "createStoredPdf"] as const) {
+    test(`${method} answers the URL of the file`, async () => {
+      const requests: Request[] = []
+      const url = "https://images.bannerify.co/files/a"
+      const bannerify = clientAnswering(() => Response.json({ url }), requests)
+
+      expect(await bannerify[method]("tpl_x", { s3Config })).toEqual({ result: url })
+      expect(new URL(requests[0]!.url).pathname).toBe(`/v1/templates/${method}`)
+      expect(await requests[0]!.json()).toMatchObject({ templateId: "tpl_x", s3Config })
+    })
+  }
+
+  const reads = [
+    ["getInfo", (b: Bannerify) => b.getInfo(), "/v1/info", {}],
+    ["getTemplate", (b: Bannerify) => b.getTemplate("tpl/x"), "/v1/templates/tpl%2Fx", {}],
+    ["listTemplates", (b: Bannerify) => b.listTemplates(), "/v1/templates", {}],
+    [
+      "listTemplates with options",
+      (b: Bannerify) => b.listTemplates({ includeLayers: true, embedUserId: "user_1" }),
+      "/v1/templates",
+      { includeLayers: "true", embedUserId: "user_1" },
+    ],
+  ] as const
+
+  for (const [name, call, pathname, params] of reads) {
+    test(`${name} reads with the key in the query`, async () => {
+      const requests: Request[] = []
+      const bannerify = clientAnswering(() => Response.json({ id: "a" }), requests)
+
+      expect(await call(bannerify)).toEqual({ result: { id: "a" } } as never)
+
+      const url = new URL(requests[0]!.url)
+      expect(requests[0]!.method).toBe("GET")
+      expect(url.pathname).toBe(pathname)
+      expect(Object.fromEntries(url.searchParams)).toEqual({ apiKey: vectors.apiKey, ...params })
+    })
+  }
+
+  test("answers a refused request as an error", async () => {
+    const error = { code: "NOT_FOUND", message: "No template.", docs: "", requestId: "req_1" }
+    const bannerify = clientAnswering(() => Response.json({ error }, { status: 404 }), [])
+
+    expect(await bannerify.getTemplate("tpl_x")).toEqual({ error } as never)
+    expect(await bannerify.createPdf("tpl_x")).toEqual({ error } as never)
+  })
+})
