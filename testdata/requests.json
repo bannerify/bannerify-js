@@ -1,0 +1,705 @@
+{
+  "note": "Made by `bun run sdks:generate` in the Bannerify repository. Do not edit.",
+  "apiKey": "test_key",
+  "modificationFields": [
+    "name",
+    "color",
+    "background",
+    "size",
+    "icon",
+    "src",
+    "text",
+    "href",
+    "barcode",
+    "qrcode",
+    "visible",
+    "star",
+    "rows",
+    "columns",
+    "title",
+    "date",
+    "values"
+  ],
+  "cases": [
+    {
+      "operationId": "createImage",
+      "name": "required",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {},
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createImage",
+        "query": {},
+        "body": {
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx"
+        },
+        "defaults": {
+          "format": "png",
+          "modifications": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "image/png",
+        "body": "file"
+      }
+    },
+    {
+      "operationId": "createImage",
+      "name": "all",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {
+        "format": "jpeg",
+        "quality": 90,
+        "modifications": [
+          {
+            "name": "headline",
+            "color": "#FF0000",
+            "background": "#FF0000",
+            "size": 48,
+            "icon": "CheckCircle",
+            "src": "https://example.com/image.jpg",
+            "text": "Hello World",
+            "href": "https://example.com/pay/INV-1048",
+            "barcode": "1234567890",
+            "qrcode": "https://example.com",
+            "visible": true,
+            "star": 5,
+            "rows": [
+              {
+                "label": "Jan",
+                "value": 22
+              }
+            ],
+            "columns": [
+              "Item",
+              "Qty",
+              "Total"
+            ],
+            "title": "Payment terms",
+            "date": "2026-01-31",
+            "values": {
+              "label": "Google:",
+              "rating": 4.8
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createImage",
+        "query": {},
+        "body": {
+          "format": "jpeg",
+          "quality": 90,
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx",
+          "modifications": [
+            {
+              "name": "headline",
+              "color": "#FF0000",
+              "background": "#FF0000",
+              "size": 48,
+              "icon": "CheckCircle",
+              "src": "https://example.com/image.jpg",
+              "text": "Hello World",
+              "href": "https://example.com/pay/INV-1048",
+              "barcode": "1234567890",
+              "qrcode": "https://example.com",
+              "visible": true,
+              "star": 5,
+              "rows": [
+                {
+                  "label": "Jan",
+                  "value": 22
+                }
+              ],
+              "columns": [
+                "Item",
+                "Qty",
+                "Total"
+              ],
+              "title": "Payment terms",
+              "date": "2026-01-31",
+              "values": {
+                "label": "Google:",
+                "rating": 4.8
+              }
+            }
+          ]
+        },
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "image/png",
+        "body": "file"
+      }
+    },
+    {
+      "operationId": "createPdf",
+      "name": "required",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {},
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createPdf",
+        "query": {},
+        "body": {
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx"
+        },
+        "defaults": {
+          "modifications": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/pdf",
+        "body": "file"
+      }
+    },
+    {
+      "operationId": "createPdf",
+      "name": "all",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {
+        "modifications": [
+          {
+            "name": "headline",
+            "color": "#FF0000",
+            "background": "#FF0000",
+            "size": 48,
+            "icon": "CheckCircle",
+            "src": "https://example.com/image.jpg",
+            "text": "Hello World",
+            "href": "https://example.com/pay/INV-1048",
+            "barcode": "1234567890",
+            "qrcode": "https://example.com",
+            "visible": true,
+            "star": 5,
+            "rows": [
+              {
+                "label": "Jan",
+                "value": 22
+              }
+            ],
+            "columns": [
+              "Item",
+              "Qty",
+              "Total"
+            ],
+            "title": "Payment terms",
+            "date": "2026-01-31",
+            "values": {
+              "label": "Google:",
+              "rating": 4.8
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createPdf",
+        "query": {},
+        "body": {
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx",
+          "modifications": [
+            {
+              "name": "headline",
+              "color": "#FF0000",
+              "background": "#FF0000",
+              "size": 48,
+              "icon": "CheckCircle",
+              "src": "https://example.com/image.jpg",
+              "text": "Hello World",
+              "href": "https://example.com/pay/INV-1048",
+              "barcode": "1234567890",
+              "qrcode": "https://example.com",
+              "visible": true,
+              "star": 5,
+              "rows": [
+                {
+                  "label": "Jan",
+                  "value": 22
+                }
+              ],
+              "columns": [
+                "Item",
+                "Qty",
+                "Total"
+              ],
+              "title": "Payment terms",
+              "date": "2026-01-31",
+              "values": {
+                "label": "Google:",
+                "rating": 4.8
+              }
+            }
+          ]
+        },
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/pdf",
+        "body": "file"
+      }
+    },
+    {
+      "operationId": "getInfo",
+      "name": "required",
+      "arguments": {},
+      "options": {},
+      "request": {
+        "method": "GET",
+        "path": "/v1/info",
+        "query": {
+          "apiKey": "test_key"
+        },
+        "body": null,
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "id": "text",
+          "name": "text",
+          "createdAt": "text"
+        }
+      }
+    },
+    {
+      "operationId": "listTemplates",
+      "name": "required",
+      "arguments": {},
+      "options": {},
+      "request": {
+        "method": "GET",
+        "path": "/v1/templates",
+        "query": {
+          "apiKey": "test_key"
+        },
+        "body": null,
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": [
+          {
+            "name": "text",
+            "id": "text",
+            "layers": [
+              {
+                "id": "text",
+                "name": "text",
+                "type": "text",
+                "suggestInput": "text",
+                "isField": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "listTemplates",
+      "name": "all",
+      "arguments": {},
+      "options": {
+        "includeLayers": true,
+        "embedUserId": "user_123"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/v1/templates",
+        "query": {
+          "apiKey": "test_key",
+          "includeLayers": "true",
+          "embedUserId": "user_123"
+        },
+        "body": null,
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": [
+          {
+            "name": "text",
+            "id": "text",
+            "layers": [
+              {
+                "id": "text",
+                "name": "text",
+                "type": "text",
+                "suggestInput": "text",
+                "isField": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "getTemplate",
+      "name": "required",
+      "arguments": {
+        "id": "tpl_xxx"
+      },
+      "options": {},
+      "request": {
+        "method": "GET",
+        "path": "/v1/templates/tpl_xxx",
+        "query": {
+          "apiKey": "test_key"
+        },
+        "body": null,
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "name": "text",
+          "id": "text",
+          "layers": [
+            {
+              "name": "text",
+              "id": "text",
+              "type": "text",
+              "suggestInput": "text",
+              "isField": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "operationId": "createStoredImage",
+      "name": "required",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {},
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createStoredImage",
+        "query": {},
+        "body": {
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx"
+        },
+        "defaults": {
+          "format": "png",
+          "modifications": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.png"
+        }
+      }
+    },
+    {
+      "operationId": "createStoredImage",
+      "name": "all",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {
+        "format": "jpeg",
+        "quality": 90,
+        "modifications": [
+          {
+            "name": "headline",
+            "color": "#FF0000",
+            "background": "#FF0000",
+            "size": 48,
+            "icon": "CheckCircle",
+            "src": "https://example.com/image.jpg",
+            "text": "Hello World",
+            "href": "https://example.com/pay/INV-1048",
+            "barcode": "1234567890",
+            "qrcode": "https://example.com",
+            "visible": true,
+            "star": 5,
+            "rows": [
+              {
+                "label": "Jan",
+                "value": 22
+              }
+            ],
+            "columns": [
+              "Item",
+              "Qty",
+              "Total"
+            ],
+            "title": "Payment terms",
+            "date": "2026-01-31",
+            "values": {
+              "label": "Google:",
+              "rating": 4.8
+            }
+          }
+        ],
+        "s3Config": {
+          "endPoint": "s3.amazonaws.com",
+          "port": 443,
+          "useSSL": false,
+          "region": "us-east-1",
+          "bucket": "my-images-bucket",
+          "pathStyle": true,
+          "accessKey": "text",
+          "secretKey": "text",
+          "customUrl": "https://cdn.example.com/{key}"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createStoredImage",
+        "query": {},
+        "body": {
+          "format": "jpeg",
+          "quality": 90,
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx",
+          "modifications": [
+            {
+              "name": "headline",
+              "color": "#FF0000",
+              "background": "#FF0000",
+              "size": 48,
+              "icon": "CheckCircle",
+              "src": "https://example.com/image.jpg",
+              "text": "Hello World",
+              "href": "https://example.com/pay/INV-1048",
+              "barcode": "1234567890",
+              "qrcode": "https://example.com",
+              "visible": true,
+              "star": 5,
+              "rows": [
+                {
+                  "label": "Jan",
+                  "value": 22
+                }
+              ],
+              "columns": [
+                "Item",
+                "Qty",
+                "Total"
+              ],
+              "title": "Payment terms",
+              "date": "2026-01-31",
+              "values": {
+                "label": "Google:",
+                "rating": 4.8
+              }
+            }
+          ],
+          "s3Config": {
+            "endPoint": "s3.amazonaws.com",
+            "port": 443,
+            "useSSL": false,
+            "region": "us-east-1",
+            "bucket": "my-images-bucket",
+            "pathStyle": true,
+            "accessKey": "text",
+            "secretKey": "text",
+            "customUrl": "https://cdn.example.com/{key}"
+          }
+        },
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.png"
+        }
+      }
+    },
+    {
+      "operationId": "createStoredPdf",
+      "name": "required",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {},
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createStoredPdf",
+        "query": {},
+        "body": {
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx"
+        },
+        "defaults": {
+          "modifications": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.pdf"
+        }
+      }
+    },
+    {
+      "operationId": "createStoredPdf",
+      "name": "all",
+      "arguments": {
+        "templateId": "tpl_xxx"
+      },
+      "options": {
+        "modifications": [
+          {
+            "name": "headline",
+            "color": "#FF0000",
+            "background": "#FF0000",
+            "size": 48,
+            "icon": "CheckCircle",
+            "src": "https://example.com/image.jpg",
+            "text": "Hello World",
+            "href": "https://example.com/pay/INV-1048",
+            "barcode": "1234567890",
+            "qrcode": "https://example.com",
+            "visible": true,
+            "star": 5,
+            "rows": [
+              {
+                "label": "Jan",
+                "value": 22
+              }
+            ],
+            "columns": [
+              "Item",
+              "Qty",
+              "Total"
+            ],
+            "title": "Payment terms",
+            "date": "2026-01-31",
+            "values": {
+              "label": "Google:",
+              "rating": 4.8
+            }
+          }
+        ],
+        "s3Config": {
+          "endPoint": "s3.amazonaws.com",
+          "port": 443,
+          "useSSL": false,
+          "region": "us-east-1",
+          "bucket": "my-images-bucket",
+          "pathStyle": true,
+          "accessKey": "text",
+          "secretKey": "text",
+          "customUrl": "https://cdn.example.com/{key}"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/v1/templates/createStoredPdf",
+        "query": {},
+        "body": {
+          "apiKey": "test_key",
+          "templateId": "tpl_xxx",
+          "modifications": [
+            {
+              "name": "headline",
+              "color": "#FF0000",
+              "background": "#FF0000",
+              "size": 48,
+              "icon": "CheckCircle",
+              "src": "https://example.com/image.jpg",
+              "text": "Hello World",
+              "href": "https://example.com/pay/INV-1048",
+              "barcode": "1234567890",
+              "qrcode": "https://example.com",
+              "visible": true,
+              "star": 5,
+              "rows": [
+                {
+                  "label": "Jan",
+                  "value": 22
+                }
+              ],
+              "columns": [
+                "Item",
+                "Qty",
+                "Total"
+              ],
+              "title": "Payment terms",
+              "date": "2026-01-31",
+              "values": {
+                "label": "Google:",
+                "rating": 4.8
+              }
+            }
+          ],
+          "s3Config": {
+            "endPoint": "s3.amazonaws.com",
+            "port": 443,
+            "useSSL": false,
+            "region": "us-east-1",
+            "bucket": "my-images-bucket",
+            "pathStyle": true,
+            "accessKey": "text",
+            "secretKey": "text",
+            "customUrl": "https://cdn.example.com/{key}"
+          }
+        },
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.pdf"
+        }
+      }
+    },
+    {
+      "operationId": "getVideo",
+      "name": "required",
+      "arguments": {
+        "id": "vid_0b3c1c1e5d6f4c529e0a8f6a4c0f2a11"
+      },
+      "options": {},
+      "request": {
+        "method": "GET",
+        "path": "/v1/videos/vid_0b3c1c1e5d6f4c529e0a8f6a4c0f2a11",
+        "query": {
+          "apiKey": "test_key"
+        },
+        "body": null,
+        "defaults": {}
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "id": "vid_0b3c1c1e5d6f4c529e0a8f6a4c0f2a11",
+          "status": "queued",
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.mp4",
+          "error": "text"
+        }
+      }
+    }
+  ]
+}
