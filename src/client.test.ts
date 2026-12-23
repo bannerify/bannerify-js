@@ -78,7 +78,7 @@ describe("renderVideo", () => {
     new Bannerify(vectors.apiKey, {
       baseUrl: vectors.baseUrl,
       fetch: (async (input: Request | URL | string, init?: RequestInit) => {
-        requests.push((input instanceof Request ? input : new Request(input, init)).clone())
+        requests.push(new Request(input, init))
         return answer()
       }) as typeof fetch,
     })
