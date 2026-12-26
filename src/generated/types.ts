@@ -311,10 +311,31 @@ export type ErrForbidden = {
   };
 };
 
+export type ErrConflict = {
+  error: {
+    /**
+     * A machine readable error code.
+     */
+    code: 'CONFLICT';
+    /**
+     * A link to our documentation with more details about this error code
+     */
+    docs: string;
+    /**
+     * A human readable explanation of what went wrong
+     */
+    message: string;
+    /**
+     * Please always include the requestId in your error report
+     */
+    requestId: string;
+  };
+};
+
 /**
  * The body of a refused request.
  */
-export type ErrorResponse = ErrBadRequest | ErrFetchImageError | ErrUsageExceeded | ErrNotFound | ErrTooManyRequests | ErrRateLimited | ErrInternalServerError | ErrForbidden;
+export type ErrorResponse = ErrBadRequest | ErrFetchImageError | ErrUsageExceeded | ErrNotFound | ErrTooManyRequests | ErrRateLimited | ErrInternalServerError | ErrForbidden | ErrConflict;
 
 export const imageFormats = ['png', 'jpeg', 'webp'] as const;
 
