@@ -60,6 +60,22 @@ export type Modification = {
    */
   visible?: boolean;
   /**
+   * The captions that a text layer shows in a video, in place of its text. Each
+   * one has the look and the animations of the layer. An image template ignores
+   * it.
+   */
+  captions?: {
+    /**
+     * When it comes in, in seconds
+     */
+    start: number;
+    /**
+     * When it goes out, in seconds
+     */
+    end: number;
+    text: string;
+  }[];
+  /**
    * The rating of a star layer. 0 shows no star.
    */
   star?: number;
