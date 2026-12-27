@@ -32,8 +32,8 @@ export class GeneratedApi {
    * quota. See https://bannerify.co/docs/essentials/generate-images.
    */
   createImage(templateId: string, options?: CreateImageOptions): Promise<Result<ArrayBuffer>> {
-    return request(async () => {
-      const response = this.http.post('templates/createImage', {
+    return request(
+      () => this.http.post('templates/createImage', {
         json: {
           format: options?.format ?? "png",
           quality: options?.quality,
@@ -41,9 +41,9 @@ export class GeneratedApi {
           templateId,
           modifications: options?.modifications ?? [],
         },
-      });
-      return response.arrayBuffer();
-    });
+      }),
+      (response) => response.arrayBuffer(),
+    );
   }
 
   /**
@@ -54,16 +54,16 @@ export class GeneratedApi {
    * https://bannerify.co/docs/essentials/generate-pdfs.
    */
   createPdf(templateId: string, options?: CreatePdfOptions): Promise<Result<ArrayBuffer>> {
-    return request(async () => {
-      const response = this.http.post('templates/createPdf', {
+    return request(
+      () => this.http.post('templates/createPdf', {
         json: {
           apiKey: this.key,
           templateId,
           modifications: options?.modifications ?? [],
         },
-      });
-      return response.arrayBuffer();
-    });
+      }),
+      (response) => response.arrayBuffer(),
+    );
   }
 
   /**
@@ -74,8 +74,8 @@ export class GeneratedApi {
    * quota. See https://bannerify.co/docs/essentials/generate-images.
    */
   createStoredImage(templateId: string, options?: CreateStoredImageOptions): Promise<Result<CreateStoredImageResponse['url']>> {
-    return request(async () => {
-      const response = this.http.post('templates/createStoredImage', {
+    return request(
+      () => this.http.post('templates/createStoredImage', {
         json: {
           format: options?.format ?? "png",
           quality: options?.quality,
@@ -84,9 +84,9 @@ export class GeneratedApi {
           modifications: options?.modifications ?? [],
           s3Config: options?.s3Config,
         },
-      });
-      return (await response.json<CreateStoredImageResponse>())['url'];
-    });
+      }),
+      async (response) => (await response.json<CreateStoredImageResponse>())['url'],
+    );
   }
 
   /**
@@ -99,17 +99,17 @@ export class GeneratedApi {
    * See https://bannerify.co/docs/essentials/generate-pdfs.
    */
   createStoredPdf(templateId: string, options?: CreateStoredPdfOptions): Promise<Result<CreateStoredPdfResponse['url']>> {
-    return request(async () => {
-      const response = this.http.post('templates/createStoredPdf', {
+    return request(
+      () => this.http.post('templates/createStoredPdf', {
         json: {
           apiKey: this.key,
           templateId,
           modifications: options?.modifications ?? [],
           s3Config: options?.s3Config,
         },
-      });
-      return (await response.json<CreateStoredPdfResponse>())['url'];
-    });
+      }),
+      async (response) => (await response.json<CreateStoredPdfResponse>())['url'],
+    );
   }
 
   /**
@@ -117,29 +117,29 @@ export class GeneratedApi {
    * key. This is useful to check that a key works.
    */
   getInfo(): Promise<Result<GetInfoResponse>> {
-    return request(async () => {
-      const response = this.http.get('info', {
+    return request(
+      () => this.http.get('info', {
         searchParams: query({
           apiKey: this.key,
         }),
-      });
-      return response.json<GetInfoResponse>();
-    });
+      }),
+      (response) => response.json<GetInfoResponse>(),
+    );
   }
 
   /**
-   * Return one template with its layers. Use the layer names as the name of a
-   * modification.
+   * Return one template with its layers: the name, the fields that a
+   * modification can change, and the value of each.
    */
   getTemplate(id: string): Promise<Result<GetTemplateResponse>> {
-    return request(async () => {
-      const response = this.http.get(`templates/${encodeURIComponent(id)}`, {
+    return request(
+      () => this.http.get(`templates/${encodeURIComponent(id)}`, {
         searchParams: query({
           apiKey: this.key,
         }),
-      });
-      return response.json<GetTemplateResponse>();
-    });
+      }),
+      (response) => response.json<GetTemplateResponse>(),
+    );
   }
 
   /**
@@ -149,31 +149,31 @@ export class GeneratedApi {
    * for a video again after the connection dropped.
    */
   getVideo(id: string): Promise<Result<Video>> {
-    return request(async () => {
-      const response = this.http.get(`videos/${encodeURIComponent(id)}`, {
+    return request(
+      () => this.http.get(`videos/${encodeURIComponent(id)}`, {
         searchParams: query({
           apiKey: this.key,
         }),
-      });
-      return response.json<Video>();
-    });
+      }),
+      (response) => response.json<Video>(),
+    );
   }
 
   /**
    * List the templates of the workspace that owns the API key. Add
-   * includeLayers to get the layers of each template, with the names that
-   * modifications use.
+   * includeLayers to get the layers of each template, with the fields that a
+   * modification can change and their values.
    */
   listTemplates(options?: ListTemplatesOptions): Promise<Result<ListTemplatesResponse>> {
-    return request(async () => {
-      const response = this.http.get('templates', {
+    return request(
+      () => this.http.get('templates', {
         searchParams: query({
           apiKey: this.key,
           includeLayers: options?.includeLayers,
           embedUserId: options?.embedUserId,
         }),
-      });
-      return response.json<ListTemplatesResponse>();
-    });
+      }),
+      (response) => response.json<ListTemplatesResponse>(),
+    );
   }
 }

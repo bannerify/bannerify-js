@@ -1,4 +1,4 @@
-import type { ErrorResponse } from "./generated/types"
+import type { ErrorResponse, ModificationWarning } from "./generated/types"
 
 export const timeoutError = {
   error: {
@@ -13,9 +13,12 @@ export const timeoutError = {
 export type Result<R> =
   | {
       result: R
+      /** What the render did not use of the modifications, when there is something. */
+      warnings?: ModificationWarning[]
       error?: never
     }
   | {
       result?: never
+      warnings?: never
       error: ErrorResponse["error"] | (typeof timeoutError)["error"]
     }

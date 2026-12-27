@@ -7,6 +7,7 @@ import type {
   CreateStoredImageOptions,
   ErrorResponse,
   Modification,
+  ModificationWarning,
 } from "./generated/types"
 import { readError, request } from "./request"
 import { getTelemetry } from "./telemetry"
@@ -39,14 +40,14 @@ type SignedUrlOptions = Pick<CreateImageOptions, "format" | "modifications" | "q
   }
 
 type VideoSignedUrlOptions = {
-  modifications?: Modification[]
+  modifications?: Modification[] | Record<string, unknown>
   nocache?: boolean
   /** `m3u8` (the default): the video link, an HLS playlist. `mp4`: the MP4 file. */
   format?: "m3u8" | "mp4"
 }
 
 type RenderVideoOptions = {
-  modifications?: Modification[]
+  modifications?: Modification[] | Record<string, unknown>
 }
 
 /**
@@ -55,7 +56,7 @@ type RenderVideoOptions = {
  * URL of the MP4, or `error`.
  */
 export type RenderVideoEvent =
-  | { type: "created"; id: string }
+  | { type: "created"; id: string; warnings: ModificationWarning[] }
   | { type: "queued"; ahead: number }
   | { type: "progress"; frame: number; totalFrames: number; progress: number }
   | { type: "done"; url: string }
@@ -199,14 +200,14 @@ export class Bannerify extends GeneratedApi {
     templateId: string,
     options?: RenderVideoOptions,
   ): Promise<Result<{ id: string; status: "queued" }>> {
-    return request(() =>
-      this.#client
-        .post("templates/renderVideo", {
+    return request(
+      () =>
+        this.#client.post("templates/renderVideo", {
           searchParams: { wait: "false" },
           json: { modifications: options?.modifications ?? [], templateId, apiKey: this.#apiKey },
           retry: 0,
-        })
-        .json<{ id: string; status: "queued" }>(),
+        }),
+      (response) => response.json<{ id: string; status: "queued" }>(),
     )
   }
 
@@ -287,8 +288,12 @@ export class Bannerify extends GeneratedApi {
     templateId: string,
     options?: RenderVideoOptions,
   ): Promise<Result<string>> {
+    let warnings: ModificationWarning[] = []
     for await (const event of await this.renderVideo(templateId, options)) {
-      if (event.type === "done") return { result: event.url }
+      if (event.type === "created") warnings = event.warnings ?? []
+      if (event.type === "done") {
+        return { result: event.url, ...(warnings.length > 0 && { warnings }) }
+      }
       if (event.type === "error") return { error: event.error }
     }
     return { error: { ...timeoutError.error, message: "The render ended without a video" } }

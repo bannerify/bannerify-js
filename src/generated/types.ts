@@ -3,14 +3,20 @@
 
 /**
  * A change to one layer of the template for one render. A field that does not
- * fit the layer is ignored.
+ * fit the layer changes nothing, and the answer has a warning.
  */
 export type Modification = {
   /**
-   * The name of the layer to change. The match is exact and case-sensitive, and
-   * a name that no layer has is ignored.
+   * The name of the layer to change. The match is exact and case-sensitive. A
+   * name that no layer has changes nothing, and the answer has a warning.
    */
   name: string;
+  /**
+   * The main value of the layer, whatever its type: the text of a text layer,
+   * the URL of an image layer, the content of a QR code, the rows of a table,
+   * and so on. A boolean shows or hides the layer.
+   */
+  value?: unknown;
   /**
    * The color of a text, link, icon or star layer, for example #ff5733. Other
    * layers ignore it.
@@ -290,6 +296,26 @@ export type ErrInternalServerError = {
   };
 };
 
+export type ModificationWarning = {
+  /**
+   * LAYER_NOT_FOUND: no layer of the template has the name. FIELD_IGNORED: the
+   * layer does not use the field, or its value does not fit.
+   */
+  code: 'LAYER_NOT_FOUND' | 'FIELD_IGNORED';
+  /**
+   * The name of the modification.
+   */
+  name: string;
+  /**
+   * The field that the render did not use.
+   */
+  field?: string;
+  /**
+   * What to change in the request.
+   */
+  message: string;
+};
+
 export type ErrForbidden = {
   error: {
     /**
@@ -351,24 +377,26 @@ export type CreateImageOptions = {
    */
   quality?: number;
   /**
-   * The values to change in the template, as an array of modifications. Each
-   * modification names a layer and sets one or more fields, and a layer without
-   * a modification keeps the values from the template. An object keyed by layer
-   * name and a JSON string of either shape also work. See
+   * The values to change in the template. In an object, each key is the name of
+   * a layer, and its value is the main value of the layer, or an object with
+   * several fields. In an array, each item is a modification with a name. A
+   * JSON string of either shape also works. A layer without a modification
+   * keeps the values of the template. See
    * https://bannerify.co/docs/essentials/modifications.
    */
-  modifications?: Modification[];
+  modifications?: Modification[] | Record<string, unknown>;
 };
 
 export type CreatePdfOptions = {
   /**
-   * The values to change in the template, as an array of modifications. Each
-   * modification names a layer and sets one or more fields, and a layer without
-   * a modification keeps the values from the template. An object keyed by layer
-   * name and a JSON string of either shape also work. See
+   * The values to change in the template. In an object, each key is the name of
+   * a layer, and its value is the main value of the layer, or an object with
+   * several fields. In an array, each item is a modification with a name. A
+   * JSON string of either shape also works. A layer without a modification
+   * keeps the values of the template. See
    * https://bannerify.co/docs/essentials/modifications.
    */
-  modifications?: Modification[];
+  modifications?: Modification[] | Record<string, unknown>;
 };
 
 export type S3Config = {
@@ -423,13 +451,14 @@ export type CreateStoredImageOptions = {
    */
   quality?: number;
   /**
-   * The values to change in the template, as an array of modifications. Each
-   * modification names a layer and sets one or more fields, and a layer without
-   * a modification keeps the values from the template. An object keyed by layer
-   * name and a JSON string of either shape also work. See
+   * The values to change in the template. In an object, each key is the name of
+   * a layer, and its value is the main value of the layer, or an object with
+   * several fields. In an array, each item is a modification with a name. A
+   * JSON string of either shape also works. A layer without a modification
+   * keeps the values of the template. See
    * https://bannerify.co/docs/essentials/modifications.
    */
-  modifications?: Modification[];
+  modifications?: Modification[] | Record<string, unknown>;
   /**
    * Save the file to your own S3-compatible bucket. Without it, Bannerify saves
    * the file in its own storage and serves it from its CDN. The Scale and
@@ -443,17 +472,24 @@ export type CreateStoredImageResponse = {
    * The public URL of the generated image.
    */
   url: string;
+  /**
+   * What the render did not use of the modifications, such as a layer name with
+   * a typing error. It is empty when it used all of them, and it holds 20
+   * warnings at most.
+   */
+  warnings: ModificationWarning[];
 };
 
 export type CreateStoredPdfOptions = {
   /**
-   * The values to change in the template, as an array of modifications. Each
-   * modification names a layer and sets one or more fields, and a layer without
-   * a modification keeps the values from the template. An object keyed by layer
-   * name and a JSON string of either shape also work. See
+   * The values to change in the template. In an object, each key is the name of
+   * a layer, and its value is the main value of the layer, or an object with
+   * several fields. In an array, each item is a modification with a name. A
+   * JSON string of either shape also works. A layer without a modification
+   * keeps the values of the template. See
    * https://bannerify.co/docs/essentials/modifications.
    */
-  modifications?: Modification[];
+  modifications?: Modification[] | Record<string, unknown>;
   /**
    * Save the generated file to your own S3-compatible bucket instead of
    * Bannerify storage. The response url points to the file in your bucket.
@@ -466,6 +502,12 @@ export type CreateStoredPdfResponse = {
    * The public URL of the generated PDF.
    */
   url: string;
+  /**
+   * What the render did not use of the modifications, such as a layer name with
+   * a typing error. It is empty when it used all of them, and it holds 20
+   * warnings at most.
+   */
+  warnings: ModificationWarning[];
 };
 
 export type GetInfoResponse = {
@@ -497,22 +539,28 @@ export type GetTemplateResponse = {
    */
   layers: {
     /**
-     * The name of the layer
-     */
-    name: string;
-    /**
      * The id of the layer
      */
     id: string;
+    /**
+     * The name of the layer
+     */
+    name: string;
     /**
      * The type of the layer
      */
     type: string;
     /**
-     * The modification field that fits the layer: text for a text layer, src
-     * for an image layer, and null for any other type.
+     * The fields of a modification that change the layer. The first one is the
+     * main field, which value sets.
      */
-    suggestInput: string | null;
+    fields: string[];
+    /**
+     * The value of the main field in the template, such as the text of a text
+     * layer. It is null when the layer has none, and for an image that is a
+     * data URL.
+     */
+    value: unknown;
     /**
      * Whether the layer is meant to change from one render to the next. Texts,
      * images and codes are fields unless someone turned that off in the editor,
@@ -579,13 +627,21 @@ export type ListTemplatesResponse = {
      */
     type: string;
     /**
-     * The modification field that fits the layer: text for a text layer, src
-     * for an image layer, and null for any other type.
+     * The fields of a modification that change the layer. The first one is the
+     * main field, which value sets.
      */
-    suggestInput: string | null;
+    fields: string[];
     /**
-     * Whether the layer is meant to change from one render to the next. See the
-     * layers of GET /v1/templates/{id}.
+     * The value of the main field in the template, such as the text of a text
+     * layer. It is null when the layer has none, and for an image that is a
+     * data URL.
+     */
+    value: unknown;
+    /**
+     * Whether the layer is meant to change from one render to the next. Texts,
+     * images and codes are fields unless someone turned that off in the editor,
+     * and decorative shapes are not. A request can still change a layer that is
+     * not a field.
      */
     isField: boolean;
   }[];

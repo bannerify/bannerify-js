@@ -1,8 +1,12 @@
 import { HTTPError, TimeoutError } from "ky"
-import type { ErrorResponse } from "./generated/types"
+import type { ErrorResponse, ModificationWarning } from "./generated/types"
 import { type Result, timeoutError } from "./types"
 
-type Answer = { arrayBuffer: () => Promise<ArrayBuffer>; json: <T>() => Promise<T> }
+type Answer = {
+  headers: Headers
+  arrayBuffer: () => Promise<ArrayBuffer>
+  json: <T>() => Promise<T>
+}
 
 /**
  * What the generated methods need of the HTTP client, a `ky` instance. It keeps the types of `ky`,
@@ -10,7 +14,7 @@ type Answer = { arrayBuffer: () => Promise<ArrayBuffer>; json: <T>() => Promise<
  */
 export type Http = Record<
   "get" | "post" | "put" | "patch" | "delete",
-  (url: string, options: { json?: unknown; searchParams?: Record<string, string> }) => Answer
+  (url: string, options: { json?: unknown; searchParams?: Record<string, string> }) => Promise<Answer>
 >
 
 /** The error of a refused request. A proxy in front of the API can answer a body that is not its JSON. */
@@ -31,10 +35,20 @@ export async function readError(response: Response): Promise<ErrorResponse["erro
   }
 }
 
+/** What the render did not use of the modifications. The header is absent when it used all of them. */
+const readWarnings = ({ headers }: Answer): { warnings?: ModificationWarning[] } => {
+  const warnings = headers.get("Bannerify-Warnings")
+  return warnings ? { warnings: JSON.parse(warnings) as ModificationWarning[] } : {}
+}
+
 /** Runs a request, and answers what the API refuses, or a timeout, as `error`. */
-export async function request<T>(send: () => Promise<T>): Promise<Result<T>> {
+export async function request<T>(
+  send: () => Promise<Answer>,
+  read: (answer: Answer) => Promise<T>,
+): Promise<Result<T>> {
   try {
-    return { result: await send() }
+    const answer = await send()
+    return { result: await read(answer), ...readWarnings(answer) }
   } catch (e) {
     if (e instanceof HTTPError) return { error: await readError(e.response) }
     if (e instanceof TimeoutError) {

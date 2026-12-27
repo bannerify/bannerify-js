@@ -3,6 +3,7 @@
   "apiKey": "test_key",
   "modificationFields": [
     "name",
+    "value",
     "color",
     "background",
     "size",
@@ -60,6 +61,7 @@
         "modifications": [
           {
             "name": "headline",
+            "value": true,
             "color": "#FF0000",
             "background": "#FF0000",
             "size": 48,
@@ -110,6 +112,7 @@
           "modifications": [
             {
               "name": "headline",
+              "value": true,
               "color": "#FF0000",
               "background": "#FF0000",
               "size": 48,
@@ -191,6 +194,7 @@
         "modifications": [
           {
             "name": "headline",
+            "value": true,
             "color": "#FF0000",
             "background": "#FF0000",
             "size": 48,
@@ -239,6 +243,7 @@
           "modifications": [
             {
               "name": "headline",
+              "value": true,
               "color": "#FF0000",
               "background": "#FF0000",
               "size": 48,
@@ -335,7 +340,14 @@
                 "id": "text",
                 "name": "text",
                 "type": "text",
-                "suggestInput": "text",
+                "fields": [
+                  "text",
+                  "color",
+                  "size",
+                  "background",
+                  "visible"
+                ],
+                "value": "Summer sale",
                 "isField": true
               }
             ]
@@ -374,7 +386,14 @@
                 "id": "text",
                 "name": "text",
                 "type": "text",
-                "suggestInput": "text",
+                "fields": [
+                  "text",
+                  "color",
+                  "size",
+                  "background",
+                  "visible"
+                ],
+                "value": "Summer sale",
                 "isField": true
               }
             ]
@@ -406,10 +425,17 @@
           "id": "text",
           "layers": [
             {
-              "name": "text",
               "id": "text",
+              "name": "text",
               "type": "text",
-              "suggestInput": "text",
+              "fields": [
+                "text",
+                "color",
+                "size",
+                "background",
+                "visible"
+              ],
+              "value": "Summer sale",
               "isField": true
             }
           ]
@@ -440,7 +466,8 @@
         "status": 200,
         "contentType": "application/json",
         "body": {
-          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.png"
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.png",
+          "warnings": []
         }
       }
     },
@@ -456,6 +483,7 @@
         "modifications": [
           {
             "name": "headline",
+            "value": true,
             "color": "#FF0000",
             "background": "#FF0000",
             "size": 48,
@@ -517,6 +545,7 @@
           "modifications": [
             {
               "name": "headline",
+              "value": true,
               "color": "#FF0000",
               "background": "#FF0000",
               "size": 48,
@@ -572,7 +601,8 @@
         "status": 200,
         "contentType": "application/json",
         "body": {
-          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.png"
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.png",
+          "warnings": []
         }
       }
     },
@@ -599,7 +629,8 @@
         "status": 200,
         "contentType": "application/json",
         "body": {
-          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.pdf"
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.pdf",
+          "warnings": []
         }
       }
     },
@@ -613,6 +644,7 @@
         "modifications": [
           {
             "name": "headline",
+            "value": true,
             "color": "#FF0000",
             "background": "#FF0000",
             "size": 48,
@@ -672,6 +704,7 @@
           "modifications": [
             {
               "name": "headline",
+              "value": true,
               "color": "#FF0000",
               "background": "#FF0000",
               "size": 48,
@@ -727,7 +760,8 @@
         "status": 200,
         "contentType": "application/json",
         "body": {
-          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.pdf"
+          "url": "https://images.bannerify.co/files/0b3c1c1e-5d6f-4c52-9e0a-8f6a4c0f2a11.pdf",
+          "warnings": []
         }
       }
     },

@@ -22,3 +22,22 @@ test("an error that is not JSON is an HTTP_ERROR, not an exception", async () =>
   expect(events).toHaveLength(1)
   expect(events[0]).toMatchObject({ type: "error", error: { code: "HTTP_ERROR" } })
 })
+
+test("a render answers what it did not use of the modifications", async () => {
+  const warnings = [{ code: "LAYER_NOT_FOUND", name: "titel", message: "No layer" }]
+  const bodies: unknown[] = []
+  const client = createClient("key", {
+    fetch: (async (request: Request) => {
+      bodies.push(await request.json())
+      const headers = { "Bannerify-Warnings": JSON.stringify(warnings) }
+      return new Response('{"url":"https://e.co/a.png"}', { headers })
+    }) as unknown as typeof fetch,
+  })
+  const modifications = { titel: "Sale" }
+  expect(await client.createStoredImage("tpl_x", { modifications }) as unknown).toEqual({
+    result: "https://e.co/a.png",
+    warnings,
+  })
+  expect((await client.createImage("tpl_x")).warnings as unknown).toEqual(warnings)
+  expect(bodies[0]).toMatchObject({ modifications })
+})
