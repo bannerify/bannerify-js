@@ -42,7 +42,7 @@ type SignedUrlOptions = Pick<CreateImageOptions, "format" | "modifications" | "q
 type VideoSignedUrlOptions = {
   modifications?: Modification[] | Record<string, unknown>
   nocache?: boolean
-  /** `m3u8` (the default): the video link, an HLS playlist. `mp4`: the MP4 file. */
+  /** `mp4` (the default): plays in any `<video>` tag. `m3u8`: the same video as an HLS playlist. */
   format?: "m3u8" | "mp4"
 }
 
@@ -350,15 +350,14 @@ export class Bannerify extends GeneratedApi {
 
   /**
    * The signed URL of a video template, to put in a page or a post: no request is made. With
-   * `m3u8` (the default) it is the video link, an HLS playlist that starts to play while the video
-   * renders, and plays at once when it rendered before. With `mp4` it redirects to the MP4 once it
-   * rendered, for videos of up to 15 seconds.
+   * `mp4` (the default) it is the video link, an MP4 that starts to play while the video renders, and
+   * plays at once when it rendered before. With `m3u8` it is the same video as an HLS playlist.
    *
    * @example
    *   const url = await bannerify.generateVideoSignedUrl("tpl_xxx", {
    *     modifications: [{ name: "Title", text: "Hello" }],
    *   })
-   *   // <video src={url}> plays it in Safari; elsewhere use an HLS player such as hls.js
+   *   // <video src={url}> plays it in every browser
    */
   async generateVideoSignedUrl(templateId: string, options?: VideoSignedUrlOptions) {
     const searchParams = new URLSearchParams()
