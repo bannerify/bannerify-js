@@ -25,7 +25,7 @@ Each method answers `{ result }`, or `{ error }` with the `code` and `message` o
 | `createStoredPdf(templateId, options?)` | Render a template as a PDF, save the file, and return its URL. | `string` |
 | `getInfo()` | Return the id, name, and creation date of the workspace that owns the API key. | `GetInfoResponse` |
 | `getTemplate(id)` | Return one template with its layers. | `GetTemplateResponse` |
-| `getVideo(id)` | Beta. Read a video of `POST /v1/templates/renderVideo` by its id: its status, and its URL once it is done. | `Video` |
+| `getVideo(id)` | Read a video of `POST /v1/templates/renderVideo` by its id: its status, and its URL once it is done. | `Video` |
 | `listTemplates(options?)` | List the templates of the workspace that owns the API key. | `ListTemplatesResponse` |
 <!-- methods:end -->
 
