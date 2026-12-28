@@ -106,7 +106,12 @@
               },
               {
                 "product": "Coffee",
-                "price": 12
+                "price": {
+                  "text": "$6",
+                  "style": {
+                    "color": "#e11d48"
+                  }
+                }
               }
             ],
             "children": [
@@ -181,7 +186,12 @@
                 },
                 {
                   "product": "Coffee",
-                  "price": 12
+                  "price": {
+                    "text": "$6",
+                    "style": {
+                      "color": "#e11d48"
+                    }
+                  }
                 }
               ],
               "children": [
@@ -287,7 +297,12 @@
               },
               {
                 "product": "Coffee",
-                "price": 12
+                "price": {
+                  "text": "$6",
+                  "style": {
+                    "color": "#e11d48"
+                  }
+                }
               }
             ],
             "children": [
@@ -360,7 +375,12 @@
                 },
                 {
                   "product": "Coffee",
-                  "price": 12
+                  "price": {
+                    "text": "$6",
+                    "style": {
+                      "color": "#e11d48"
+                    }
+                  }
                 }
               ],
               "children": [
@@ -618,7 +638,12 @@
               },
               {
                 "product": "Coffee",
-                "price": 12
+                "price": {
+                  "text": "$6",
+                  "style": {
+                    "color": "#e11d48"
+                  }
+                }
               }
             ],
             "children": [
@@ -704,7 +729,12 @@
                 },
                 {
                   "product": "Coffee",
-                  "price": 12
+                  "price": {
+                    "text": "$6",
+                    "style": {
+                      "color": "#e11d48"
+                    }
+                  }
                 }
               ],
               "children": [
@@ -827,7 +857,12 @@
               },
               {
                 "product": "Coffee",
-                "price": 12
+                "price": {
+                  "text": "$6",
+                  "style": {
+                    "color": "#e11d48"
+                  }
+                }
               }
             ],
             "children": [
@@ -911,7 +946,12 @@
                 },
                 {
                   "product": "Coffee",
-                  "price": 12
+                  "price": {
+                    "text": "$6",
+                    "style": {
+                      "color": "#e11d48"
+                    }
+                  }
                 }
               ],
               "children": [

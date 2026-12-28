@@ -143,13 +143,13 @@ export type Modification = {
   };
   /**
    * Repeat the single design inside a Stack or Grid for each object. Keys name
-   * text, inline text and image fields in the design. Missing values keep the
-   * template defaults. An empty list clears the layout. A children replacement
+   * text, inline text and image fields in the design. Mix plain values with
+   * objects containing text, src, visible or style. Item styles override shared
+   * styles property by property. Missing values keep the shared change or the
+   * template default. An empty list clears the layout. A children replacement
    * takes precedence over items.
    */
-  items?: {
-    [key: string]: unknown;
-  }[];
+  items?: Record<string, string | number | boolean | null | Pick<Modification, "text" | "src" | "visible" | "style">>[];
   /**
    * What is in a Stack, a Grid, or a text in one of these: a text, one element,
    * or a list of them. It replaces everything in the layer. An element is {
