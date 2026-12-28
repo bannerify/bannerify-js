@@ -14,25 +14,9 @@ export type Modification = {
   /**
    * The main value of the layer, whatever its type: the text of a text layer,
    * the URL of an image layer, the content of a QR code, the rows of a table,
-   * and so on. A boolean shows or hides the layer.
+   * the fill color of a frame, and so on. A boolean shows or hides the layer.
    */
   value?: unknown;
-  /**
-   * The color of a text, link, icon or star layer, for example #ff5733. Other
-   * layers ignore it.
-   */
-  color?: string;
-  /**
-   * The fill color of a frame, image, rectangle or oval layer, or of the box
-   * behind a text or link layer, for example #ff5733. It replaces a gradient or
-   * an image fill.
-   */
-  background?: string;
-  /**
-   * The font size of a text or link layer, in pixels. A layer whose text
-   * shrinks to fit starts from this size.
-   */
-  size?: number;
   /**
    * The icon of an icon layer: an Iconoir name such as CheckCircle, or a set
    * and a name such as lucide:heart.
@@ -148,9 +132,11 @@ export type Modification = {
     [key: string]: string | number;
   };
   /**
-   * CSS properties of a Stack, Grid, text, image, frame, link, clip, icon or
-   * star. Only supplied properties change. A null removes a property. Lengths
-   * given as numbers are in pixels.
+   * The look of a layer, as CSS properties: color, fontSize, backgroundColor
+   * and so on. A text, link, image, frame, clip, icon, star, table, Stack and
+   * Grid take it, each with the properties that show on it. Only supplied
+   * properties change. A null removes a property. Lengths given as numbers are
+   * in pixels.
    */
   style?: {
     [key: string]: unknown;

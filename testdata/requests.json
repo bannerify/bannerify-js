@@ -4,9 +4,6 @@
   "modificationFields": [
     "name",
     "value",
-    "color",
-    "background",
-    "size",
     "icon",
     "src",
     "text",
@@ -65,9 +62,6 @@
           {
             "name": "headline",
             "value": true,
-            "color": "#FF0000",
-            "background": "#FF0000",
-            "size": 48,
             "icon": "CheckCircle",
             "src": "https://example.com/image.jpg",
             "text": "Hello World",
@@ -101,8 +95,9 @@
               "rating": 4.8
             },
             "style": {
-              "gap": 24,
-              "padding": 32
+              "color": "#ff5733",
+              "fontSize": 48,
+              "backgroundColor": "#fff4e5"
             },
             "items": [
               {
@@ -142,9 +137,6 @@
             {
               "name": "headline",
               "value": true,
-              "color": "#FF0000",
-              "background": "#FF0000",
-              "size": 48,
               "icon": "CheckCircle",
               "src": "https://example.com/image.jpg",
               "text": "Hello World",
@@ -178,8 +170,9 @@
                 "rating": 4.8
               },
               "style": {
-                "gap": 24,
-                "padding": 32
+                "color": "#ff5733",
+                "fontSize": 48,
+                "backgroundColor": "#fff4e5"
               },
               "items": [
                 {
@@ -250,9 +243,6 @@
           {
             "name": "headline",
             "value": true,
-            "color": "#FF0000",
-            "background": "#FF0000",
-            "size": 48,
             "icon": "CheckCircle",
             "src": "https://example.com/image.jpg",
             "text": "Hello World",
@@ -286,8 +276,9 @@
               "rating": 4.8
             },
             "style": {
-              "gap": 24,
-              "padding": 32
+              "color": "#ff5733",
+              "fontSize": 48,
+              "backgroundColor": "#fff4e5"
             },
             "items": [
               {
@@ -325,9 +316,6 @@
             {
               "name": "headline",
               "value": true,
-              "color": "#FF0000",
-              "background": "#FF0000",
-              "size": 48,
               "icon": "CheckCircle",
               "src": "https://example.com/image.jpg",
               "text": "Hello World",
@@ -361,8 +349,9 @@
                 "rating": 4.8
               },
               "style": {
-                "gap": 24,
-                "padding": 32
+                "color": "#ff5733",
+                "fontSize": 48,
+                "backgroundColor": "#fff4e5"
               },
               "items": [
                 {
@@ -449,9 +438,7 @@
                 "type": "text",
                 "fields": [
                   "text",
-                  "color",
-                  "size",
-                  "background",
+                  "style",
                   "visible"
                 ],
                 "value": "Summer sale",
@@ -495,9 +482,7 @@
                 "type": "text",
                 "fields": [
                   "text",
-                  "color",
-                  "size",
-                  "background",
+                  "style",
                   "visible"
                 ],
                 "value": "Summer sale",
@@ -537,9 +522,7 @@
               "type": "text",
               "fields": [
                 "text",
-                "color",
-                "size",
-                "background",
+                "style",
                 "visible"
               ],
               "value": "Summer sale",
@@ -591,9 +574,6 @@
           {
             "name": "headline",
             "value": true,
-            "color": "#FF0000",
-            "background": "#FF0000",
-            "size": 48,
             "icon": "CheckCircle",
             "src": "https://example.com/image.jpg",
             "text": "Hello World",
@@ -627,8 +607,9 @@
               "rating": 4.8
             },
             "style": {
-              "gap": 24,
-              "padding": 32
+              "color": "#ff5733",
+              "fontSize": 48,
+              "backgroundColor": "#fff4e5"
             },
             "items": [
               {
@@ -679,9 +660,6 @@
             {
               "name": "headline",
               "value": true,
-              "color": "#FF0000",
-              "background": "#FF0000",
-              "size": 48,
               "icon": "CheckCircle",
               "src": "https://example.com/image.jpg",
               "text": "Hello World",
@@ -715,8 +693,9 @@
                 "rating": 4.8
               },
               "style": {
-                "gap": 24,
-                "padding": 32
+                "color": "#ff5733",
+                "fontSize": 48,
+                "backgroundColor": "#fff4e5"
               },
               "items": [
                 {
@@ -804,9 +783,6 @@
           {
             "name": "headline",
             "value": true,
-            "color": "#FF0000",
-            "background": "#FF0000",
-            "size": 48,
             "icon": "CheckCircle",
             "src": "https://example.com/image.jpg",
             "text": "Hello World",
@@ -840,8 +816,9 @@
               "rating": 4.8
             },
             "style": {
-              "gap": 24,
-              "padding": 32
+              "color": "#ff5733",
+              "fontSize": 48,
+              "backgroundColor": "#fff4e5"
             },
             "items": [
               {
@@ -890,9 +867,6 @@
             {
               "name": "headline",
               "value": true,
-              "color": "#FF0000",
-              "background": "#FF0000",
-              "size": 48,
               "icon": "CheckCircle",
               "src": "https://example.com/image.jpg",
               "text": "Hello World",
@@ -926,8 +900,9 @@
                 "rating": 4.8
               },
               "style": {
-                "gap": 24,
-                "padding": 32
+                "color": "#ff5733",
+                "fontSize": 48,
+                "backgroundColor": "#fff4e5"
               },
               "items": [
                 {

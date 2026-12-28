@@ -53,9 +53,6 @@ test("Modification has every field of the API, and no other", () => {
   // `satisfies` fails the typecheck when this list and the type differ.
   const fields = {
     name: true,
-    color: true,
-    background: true,
-    size: true,
     icon: true,
     src: true,
     text: true,
