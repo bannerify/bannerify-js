@@ -20,7 +20,10 @@
     "columns",
     "title",
     "date",
-    "values"
+    "values",
+    "style",
+    "items",
+    "children"
   ],
   "cases": [
     {
@@ -96,7 +99,33 @@
             "values": {
               "label": "Google:",
               "rating": 4.8
-            }
+            },
+            "style": {
+              "gap": 24,
+              "padding": 32
+            },
+            "items": [
+              {
+                "product": "Tea",
+                "price": 9
+              },
+              {
+                "product": "Coffee",
+                "price": 12
+              }
+            ],
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "style": {
+                    "fontSize": 32,
+                    "fontWeight": 700
+                  },
+                  "children": "Summer sale"
+                }
+              }
+            ]
           }
         ]
       },
@@ -147,7 +176,33 @@
               "values": {
                 "label": "Google:",
                 "rating": 4.8
-              }
+              },
+              "style": {
+                "gap": 24,
+                "padding": 32
+              },
+              "items": [
+                {
+                  "product": "Tea",
+                  "price": 9
+                },
+                {
+                  "product": "Coffee",
+                  "price": 12
+                }
+              ],
+              "children": [
+                {
+                  "type": "div",
+                  "props": {
+                    "style": {
+                      "fontSize": 32,
+                      "fontWeight": 700
+                    },
+                    "children": "Summer sale"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -229,7 +284,33 @@
             "values": {
               "label": "Google:",
               "rating": 4.8
-            }
+            },
+            "style": {
+              "gap": 24,
+              "padding": 32
+            },
+            "items": [
+              {
+                "product": "Tea",
+                "price": 9
+              },
+              {
+                "product": "Coffee",
+                "price": 12
+              }
+            ],
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "style": {
+                    "fontSize": 32,
+                    "fontWeight": 700
+                  },
+                  "children": "Summer sale"
+                }
+              }
+            ]
           }
         ]
       },
@@ -278,7 +359,33 @@
               "values": {
                 "label": "Google:",
                 "rating": 4.8
-              }
+              },
+              "style": {
+                "gap": 24,
+                "padding": 32
+              },
+              "items": [
+                {
+                  "product": "Tea",
+                  "price": 9
+                },
+                {
+                  "product": "Coffee",
+                  "price": 12
+                }
+              ],
+              "children": [
+                {
+                  "type": "div",
+                  "props": {
+                    "style": {
+                      "fontSize": 32,
+                      "fontWeight": 700
+                    },
+                    "children": "Summer sale"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -518,7 +625,33 @@
             "values": {
               "label": "Google:",
               "rating": 4.8
-            }
+            },
+            "style": {
+              "gap": 24,
+              "padding": 32
+            },
+            "items": [
+              {
+                "product": "Tea",
+                "price": 9
+              },
+              {
+                "product": "Coffee",
+                "price": 12
+              }
+            ],
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "style": {
+                    "fontSize": 32,
+                    "fontWeight": 700
+                  },
+                  "children": "Summer sale"
+                }
+              }
+            ]
           }
         ],
         "s3Config": {
@@ -580,7 +713,33 @@
               "values": {
                 "label": "Google:",
                 "rating": 4.8
-              }
+              },
+              "style": {
+                "gap": 24,
+                "padding": 32
+              },
+              "items": [
+                {
+                  "product": "Tea",
+                  "price": 9
+                },
+                {
+                  "product": "Coffee",
+                  "price": 12
+                }
+              ],
+              "children": [
+                {
+                  "type": "div",
+                  "props": {
+                    "style": {
+                      "fontSize": 32,
+                      "fontWeight": 700
+                    },
+                    "children": "Summer sale"
+                  }
+                }
+              ]
             }
           ],
           "s3Config": {
@@ -679,7 +838,33 @@
             "values": {
               "label": "Google:",
               "rating": 4.8
-            }
+            },
+            "style": {
+              "gap": 24,
+              "padding": 32
+            },
+            "items": [
+              {
+                "product": "Tea",
+                "price": 9
+              },
+              {
+                "product": "Coffee",
+                "price": 12
+              }
+            ],
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "style": {
+                    "fontSize": 32,
+                    "fontWeight": 700
+                  },
+                  "children": "Summer sale"
+                }
+              }
+            ]
           }
         ],
         "s3Config": {
@@ -739,7 +924,33 @@
               "values": {
                 "label": "Google:",
                 "rating": 4.8
-              }
+              },
+              "style": {
+                "gap": 24,
+                "padding": 32
+              },
+              "items": [
+                {
+                  "product": "Tea",
+                  "price": 9
+                },
+                {
+                  "product": "Coffee",
+                  "price": 12
+                }
+              ],
+              "children": [
+                {
+                  "type": "div",
+                  "props": {
+                    "style": {
+                      "fontSize": 32,
+                      "fontWeight": 700
+                    },
+                    "children": "Summer sale"
+                  }
+                }
+              ]
             }
           ],
           "s3Config": {

@@ -71,6 +71,9 @@ test("Modification has every field of the API, and no other", () => {
     values: true,
     captions: true,
     value: true,
+    style: true,
+    items: true,
+    children: true,
   } satisfies Record<keyof Modification, true>
 
   expect(Object.keys(fields).sort()).toEqual([...data.modificationFields].sort())
